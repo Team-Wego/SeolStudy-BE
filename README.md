@@ -1,37 +1,51 @@
 <div align="center">
 
-![SeolStudy — Learning plans connected with mentoring](docs/seolstudy-hero.svg)
+![설스터디 학습 플래너와 멘토 피드백](docs/seolstudy-hero.svg)
 
-# 설스터디 Backend
+# 설스터디 · 수능 학습 코칭 플랫폼
 
-**멘티가 오늘의 과제를 제출하면, 멘토가 풀이를 확인하고 피드백을 남기는 수능 학습 코칭 플랫폼**
+**오늘 제출한 학습지에 어떤 피드백이 왔을까?**
 
-제4회 Blaybus MVP 개발 해커톤 · 약 10일 · 백엔드 기여자 5명
+멘티는 플래너에 공부한 내용을 기록하고, 멘토는 피드백을 기다리는 과제를 한곳에서 확인합니다.
 
-[![Status](https://img.shields.io/badge/status-hackathon_MVP-2563eb?style=flat-square&labelColor=172554)](#프로젝트-상태)
+제4회 Blaybus MVP 개발 해커톤 · 약 10일 · 창업팀 아이디어 기반 팀 프로젝트
+
+[![Vue 3](https://img.shields.io/badge/Vue_3-18765C?style=flat-square&logo=vuedotjs&logoColor=white)](https://github.com/Team-Wego/SeolStudy-FE)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.0.2-6DB33F?style=flat-square&logo=springboot&logoColor=white)](#기술-스택)
 [![Java](https://img.shields.io/badge/Java-17-000000?style=flat-square&logo=openjdk&logoColor=white)](#실행-방법)
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square&labelColor=172554)](LICENSE)
 
-[프론트엔드](https://github.com/Team-Wego/SeolStudy-FE) · [팀과 기여](#팀과-기여) · [API 안내](#api-확인) · [실행 방법](#실행-방법)
+[프론트엔드](https://github.com/Team-Wego/SeolStudy-FE#readme) · [팀과 기여](#팀과-기여) · [API 안내](#api-확인) · [실행 방법](#실행-방법)
 
 </div>
 
-## 학습과 코칭 흐름
+## 학습지 한 장이 피드백으로 돌아오기까지
 
-창업팀이 제안한 아이디어를 바탕으로 국어·영어·수학 학습을 관리하는 MVP를 만들었습니다. 멘토는 학생별 진행 상황과 피드백을 기다리는 과제를 대시보드에서 확인합니다.
+[로그인](https://github.com/Team-Wego/SeolStudy-FE/blob/develop/src/views/auth/LoginView.vue)하면 멘티는 오늘의 플래너로, 멘토는 담당 학생들의 대시보드로 이동합니다. 아래 링크에서 각 단계의 Vue 화면 코드를 볼 수 있습니다.
 
-| 단계 | 멘티 | 멘토 |
+| 단계 | 화면에서 하는 일 | 화면 코드 |
 | --- | --- | --- |
-| 계획 | 플래너에서 오늘 할 일을 확인합니다. | 학생별 목표를 정하고 학습지와 과제를 등록합니다. |
-| 학습 | 공부 시간을 기록하고 풀이 이미지를 제출합니다. | 대시보드에서 제출 현황을 확인합니다. |
-| 피드백 | 피드백을 읽고 채팅으로 질문합니다. | 풀이 이미지에 중요한 부분을 표시하고 의견을 남깁니다. |
+| **01 · 계획** | 멘티가 오늘의 과제와 스스로 추가한 할 일을 확인하고 공부 시간을 기록합니다. | [플래너](https://github.com/Team-Wego/SeolStudy-FE/blob/develop/src/apps/mentee/views/home/HomeView.vue) |
+| **02 · 인증** | 과제 상세에서 **공부 인증하기**를 눌러 학습지 사진을 제출합니다. | [과제 상세](https://github.com/Team-Wego/SeolStudy-FE/blob/develop/src/apps/mentee/views/home/TaskDetailView.vue) |
+| **03 · 검토** | 멘토가 **피드백 작성 필요** 목록에서 **피드백 남기기**를 눌러 학생 상세로 이동합니다. | [대시보드](https://github.com/Team-Wego/SeolStudy-FE/blob/develop/src/apps/mentor/views/DashboardView.vue) |
+| **04 · 코칭** | 멘토가 일일 멘토링에서 피드백을 쓰고, 강조할 문구를 드래그해 형광펜을 적용합니다. | [일일 멘토링](https://github.com/Team-Wego/SeolStudy-FE/blob/develop/src/apps/mentor/components/mentee-detail/DailyMentoringTab.vue) |
+| **05 · 복습** | 멘티가 강조된 문장을 읽고 일간·주간·월간·플래너별 피드백을 다시 확인합니다. | [피드백 모아보기](https://github.com/Team-Wego/SeolStudy-FE/blob/develop/src/apps/mentee/views/feedback/FeedbackView.vue) |
+
+## 화면과 API의 연결
+
+**멘티가 사진을 선택하면** 화면은 이미지 업로드, 과제 제출, 완료 상태 변경을 차례로 요청합니다. 세 요청이 모두 끝나면 ‘공부 인증 완료!’를 표시합니다. 한 요청이 실패하면 앞선 작업은 이미 반영됐을 수 있습니다.
+
+[과제 요청](https://github.com/Team-Wego/SeolStudy-FE/blob/develop/src/api/task/taskApi.js) · [제출 API](https://github.com/Team-Wego/SeolStudy-BE/blob/develop/src/main/java/com/wego/seolstudybe/task/controller/MenteeTaskController.java) · [피드백 대기 목록](https://github.com/Team-Wego/SeolStudy-BE/blob/develop/src/main/java/com/wego/seolstudybe/task/controller/MentorTaskController.java)
+
+**멘토가 피드백을 작성하면** 선택한 문구를 본문과 함께 저장합니다. 멘티 화면은 본문에서 해당 문구를 찾아 강조합니다. 같은 문구가 반복되면 일치하는 부분이 모두 강조됩니다.
+
+[피드백 요청](https://github.com/Team-Wego/SeolStudy-FE/blob/develop/src/api/feedback/feedbackApi.js) · [피드백 API](https://github.com/Team-Wego/SeolStudy-BE/blob/develop/src/main/java/com/wego/seolstudybe/mentoring/controller/FeedbackController.java)
 
 ## 팀과 기여
 
-민태훈은 PM과 백엔드 개발을 겸했습니다. 팀과 함께 해커톤 기간에 구현할 기능의 우선순위를 정하고, 개발 일정 조율과 최종 발표를 맡았습니다.
+[프론트엔드 기여 내역](https://github.com/Team-Wego/SeolStudy-FE#팀과-기여) · 아래 표는 백엔드 저장소에 병합된 PR 기준입니다.
 
-여러 사람이 함께 구현한 기능은 각자 작성한 PR에서 변경 내용을 확인할 수 있습니다.
+민태훈은 PM과 백엔드 개발을 겸했습니다. 팀과 함께 해커톤 기간에 구현할 기능의 우선순위를 정하고, 개발 일정 조율과 최종 발표를 맡았습니다.
 
 | 백엔드 기여자 | 주요 작업 | 병합된 PR |
 | --- | --- | --- |
@@ -41,11 +55,17 @@
 | [@pilltong22](https://github.com/pilltong22) | 공부 시간 기록, 과목별 학습 현황, 과제 결과 업로드 | [공부 시간 #20](https://github.com/Team-Wego/SeolStudy-BE/pull/20) · [현황 #35](https://github.com/Team-Wego/SeolStudy-BE/pull/35) · [제출 #37](https://github.com/Team-Wego/SeolStudy-BE/pull/37) |
 | [@taehuni](https://github.com/taehuni) · 민태훈 | 로그인, 회원 정보 조회·수정, 학생별 메모 조회·수정 (API 5개) | [로그인 #10](https://github.com/Team-Wego/SeolStudy-BE/pull/10) · [회원 정보 #22](https://github.com/Team-Wego/SeolStudy-BE/pull/22) · [메모 #48](https://github.com/Team-Wego/SeolStudy-BE/pull/48) |
 
-## 구현 사례 · 학생별 메모를 저장한 뒤 다시 조회해야 할까?
+## 구현 사례 · 학생별 메모는 언제 저장될까?
 
-멘토가 학생을 선택하면 `GET /members/{menteeId}/memo`로 해당 학생의 메모를 읽습니다. 같은 경로에 `PUT`으로 수정 내용을 보내면 서버는 **학생 ID, 이름, 변경된 메모**를 돌려줍니다. 조회와 수정의 응답 구조가 같아 화면에서는 다시 조회하지 않고 저장 결과를 표시할 수 있습니다.
+멘토가 [학생 상세](https://github.com/Team-Wego/SeolStudy-FE/blob/develop/src/apps/mentor/views/MenteeDetailView.vue)를 열거나 다른 학생으로 전환하면 해당 학생의 메모를 불러옵니다. 과제 피드백과 별도로 학생별 메모를 관리합니다.
 
-[요청 처리](src/main/java/com/wego/seolstudybe/member/controller/MemberController.java) · [메모 조회와 수정](src/main/java/com/wego/seolstudybe/member/service/MemberService.java) · [응답 필드](src/main/java/com/wego/seolstudybe/member/dto/MemoResponse.java)
+1. **조회** · 화면은 불러온 메모를 편집할 값과 마지막 저장값으로 나누어 보관합니다.
+2. **변경 확인** · 입력란에서 포커스가 빠질 때 두 값이 같으면 저장 요청을 보내지 않습니다.
+3. **저장** · 내용이 바뀌면 `PUT /members/{menteeId}/memo`로 전송합니다. 요청이 성공하면 화면은 현재 입력값을 마지막 저장값으로 기록합니다.
+
+서버는 조회와 수정에 같은 응답 형식을 사용합니다. 학생 ID, 이름, 메모를 반환하며, 현재 화면은 저장 후 다시 조회하지 않습니다.
+
+[메모 입력 화면](https://github.com/Team-Wego/SeolStudy-FE/blob/develop/src/apps/mentor/components/mentee-detail/MenteeProfile.vue) · [조회·저장 요청](https://github.com/Team-Wego/SeolStudy-FE/blob/develop/src/api/mentoring/mentoringApi.js) · [컨트롤러](src/main/java/com/wego/seolstudybe/member/controller/MemberController.java) · [서비스](src/main/java/com/wego/seolstudybe/member/service/MemberService.java) · [응답 필드](src/main/java/com/wego/seolstudybe/member/dto/MemoResponse.java)
 
 <details>
 <summary><b>회원 API 5개와 현재 요청 형식</b></summary>
@@ -92,9 +112,11 @@
 
 ## 시스템 구성
 
+Vue 3와 Vite로 구성한 클라이언트는 Axios로 Spring Boot API를 호출하고, 채팅에는 STOMP와 SockJS를 사용합니다.
+
 ```mermaid
 flowchart LR
-    FE[React Client] -->|REST API| API[Spring Boot]
+    FE[Vue 3 · Vite] -->|REST API| API[Spring Boot]
     FE <-->|STOMP / SockJS| WS[WebSocket Chat]
     API --> MYSQL[(MySQL)]
     API --> MONGO[(MongoDB)]
