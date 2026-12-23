@@ -4,42 +4,70 @@
 
 # 설스터디 Backend
 
-**수능 국어·영어·수학 학습 계획과 멘토 피드백을 연결하는 학습 코칭 플랫폼의 백엔드**
+**멘티가 오늘의 과제를 제출하면, 멘토가 풀이를 확인하고 피드백을 남기는 수능 학습 코칭 플랫폼**
+
+제4회 Blaybus MVP 개발 해커톤 · 약 10일 · 백엔드 기여자 5명
 
 [![Status](https://img.shields.io/badge/status-hackathon_MVP-2563eb?style=flat-square&labelColor=172554)](#프로젝트-상태)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.0.2-6DB33F?style=flat-square&logo=springboot&logoColor=white)](#기술-스택)
 [![Java](https://img.shields.io/badge/Java-17-000000?style=flat-square&logo=openjdk&logoColor=white)](#실행-방법)
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square&labelColor=172554)](LICENSE)
 
+[프론트엔드](https://github.com/Team-Wego/SeolStudy-FE) · [팀과 기여](#팀과-기여) · [API 안내](#api-확인) · [실행 방법](#실행-방법)
+
 </div>
 
----
+## 학습과 코칭 흐름
 
-## 프로젝트 소개
+창업팀이 제안한 아이디어를 바탕으로 국어·영어·수학 학습을 관리하는 MVP를 만들었습니다. 멘토는 학생별 진행 상황과 피드백을 기다리는 과제를 대시보드에서 확인합니다.
 
-설스터디는 멘티의 일일 학습 계획과 과제 수행 현황을 멘토가 확인하고, 목표·피드백·채팅으로 학습을 관리할 수 있도록 만든 팀 프로젝트입니다. 실제 창업팀의 아이디어를 바탕으로 제4회 Blaybus MVP 개발 해커톤에서 약 10일 동안 핵심 흐름을 구현했습니다.
+| 단계 | 멘티 | 멘토 |
+| --- | --- | --- |
+| 계획 | 플래너에서 오늘 할 일을 확인합니다. | 학생별 목표를 정하고 학습지와 과제를 등록합니다. |
+| 학습 | 공부 시간을 기록하고 풀이 이미지를 제출합니다. | 대시보드에서 제출 현황을 확인합니다. |
+| 피드백 | 피드백을 읽고 채팅으로 질문합니다. | 풀이 이미지에 중요한 부분을 표시하고 의견을 남깁니다. |
 
-- Frontend: [Team-Wego/SeolStudy-FE](https://github.com/Team-Wego/SeolStudy-FE)
-- Backend: 현재 저장소
+## 팀과 기여
 
-```mermaid
-flowchart LR
-    FE[React Client] -->|REST API| API[Spring Boot]
-    FE <-->|STOMP / SockJS| WS[WebSocket Chat]
-    API --> MYSQL[(MySQL)]
-    API --> MONGO[(MongoDB)]
-    API --> S3[AWS S3]
-    API --> FCM[Firebase Cloud Messaging]
-    WS --> MONGO
-```
+민태훈은 PM과 백엔드 개발을 겸했습니다. 팀과 함께 해커톤 기간에 구현할 기능의 우선순위를 정하고, 개발 일정 조율과 최종 발표를 맡았습니다.
+
+여러 사람이 함께 구현한 기능은 각자 작성한 PR에서 변경 내용을 확인할 수 있습니다.
+
+| 백엔드 기여자 | 주요 작업 | 병합된 PR |
+| --- | --- | --- |
+| [@rosieisor](https://github.com/rosieisor) | 학습 목표 관리, 피드백, 멘토 대시보드 | [목표 #11](https://github.com/Team-Wego/SeolStudy-BE/pull/11) · [피드백 #31](https://github.com/Team-Wego/SeolStudy-BE/pull/31) · [대시보드 #33](https://github.com/Team-Wego/SeolStudy-BE/pull/33) |
+| [@HoodRyan](https://github.com/HoodRyan) | 실시간 채팅, 알림, 피드백 하이라이트 | [채팅 #19](https://github.com/Team-Wego/SeolStudy-BE/pull/19) · [알림 #34](https://github.com/Team-Wego/SeolStudy-BE/pull/34) · [하이라이트 #76](https://github.com/Team-Wego/SeolStudy-BE/pull/76) |
+| [@ghi512](https://github.com/ghi512) | 과제 등록·수정·삭제, 할 일과 대시보드 조회 | [과제 #8](https://github.com/Team-Wego/SeolStudy-BE/pull/8) · [할 일 #24](https://github.com/Team-Wego/SeolStudy-BE/pull/24) · [대시보드 #27](https://github.com/Team-Wego/SeolStudy-BE/pull/27) |
+| [@pilltong22](https://github.com/pilltong22) | 공부 시간 기록, 과목별 학습 현황, 과제 결과 업로드 | [공부 시간 #20](https://github.com/Team-Wego/SeolStudy-BE/pull/20) · [현황 #35](https://github.com/Team-Wego/SeolStudy-BE/pull/35) · [제출 #37](https://github.com/Team-Wego/SeolStudy-BE/pull/37) |
+| [@taehuni](https://github.com/taehuni) · 민태훈 | 로그인, 회원 정보 조회·수정, 학생별 메모 조회·수정 (API 5개) | [로그인 #10](https://github.com/Team-Wego/SeolStudy-BE/pull/10) · [회원 정보 #22](https://github.com/Team-Wego/SeolStudy-BE/pull/22) · [메모 #48](https://github.com/Team-Wego/SeolStudy-BE/pull/48) |
+
+## 구현 사례 · 학생별 메모를 저장한 뒤 다시 조회해야 할까?
+
+멘토가 학생을 선택하면 `GET /members/{menteeId}/memo`로 해당 학생의 메모를 읽습니다. 같은 경로에 `PUT`으로 수정 내용을 보내면 서버는 **학생 ID, 이름, 변경된 메모**를 돌려줍니다. 조회와 수정의 응답 구조가 같아 화면에서는 다시 조회하지 않고 저장 결과를 표시할 수 있습니다.
+
+[요청 처리](src/main/java/com/wego/seolstudybe/member/controller/MemberController.java) · [메모 조회와 수정](src/main/java/com/wego/seolstudybe/member/service/MemberService.java) · [응답 필드](src/main/java/com/wego/seolstudybe/member/dto/MemoResponse.java)
+
+<details>
+<summary><b>회원 API 5개와 현재 요청 형식</b></summary>
+
+| 기능 | 요청 | 입력 |
+| --- | --- | --- |
+| 로그인 | `POST /members/login` | 로그인 정보 |
+| 회원 조회 | `GET /members/{id}` | 경로의 회원 ID |
+| 회원 수정 | `PUT /members` | `memberId` 쿠키, multipart `request`와 선택 항목 `file` |
+| 메모 조회 | `GET /members/{menteeId}/memo` | 경로의 학생 ID |
+| 메모 수정 | `PUT /members/{menteeId}/memo` | 경로의 학생 ID와 본문의 `memo` |
+
+회원 수정은 초기 구현 이후 [프로필 수정 #55](https://github.com/Team-Wego/SeolStudy-BE/pull/55)에서 변경되었습니다. 표는 현재 `develop` 브랜치 기준입니다.
+
+</details>
 
 ## 프로젝트 상태
 
-> **Status: Hackathon MVP / Backend Source**
->
-> 해커톤 기간에 서비스의 핵심 API와 실시간 채팅·알림 흐름을 구현한 MVP입니다. 운영 중인 상용 백엔드가 아니며, 로컬 실행에 필요한 DB 초기화 자료와 외부 인프라 설정이 저장소만으로 완전히 제공되지는 않습니다.
+해커톤에서 구현한 백엔드 MVP입니다. 전체 기능을 실행하려면 외부 서비스 설정과 별도의 DB 초기화가 필요합니다.
 
-### 구현됨
+<details>
+<summary><b>구현 기능 전체 보기</b></summary>
 
 - 멘토·멘티 로그인과 회원 정보·프로필·학생 관리 메모
 - 멘토·멘티 과제 CRUD, 순서·상태·제출·이미지 관리
@@ -51,6 +79,8 @@ flowchart LR
 - Firebase 토큰·푸시 알림과 과제 리마인더
 - 공통 오류 응답과 Swagger/OpenAPI 설정
 
+</details>
+
 ### 현재 한계
 
 - 로그인은 저장된 비밀번호를 직접 비교하는 단순 MVP 방식이며 Spring Security·JWT가 적용되지 않음
@@ -59,6 +89,19 @@ flowchart LR
 - Flyway/Liquibase 같은 DB 마이그레이션과 초기 데이터 스크립트가 없음
 - MySQL, MongoDB, AWS S3, Firebase를 모두 준비해야 전체 기능 실행 가능
 - 자동화 테스트는 Spring Context 로드 1건만 존재하며 외부 인프라가 없는 독립 테스트 환경은 없음
+
+## 시스템 구성
+
+```mermaid
+flowchart LR
+    FE[React Client] -->|REST API| API[Spring Boot]
+    FE <-->|STOMP / SockJS| WS[WebSocket Chat]
+    API --> MYSQL[(MySQL)]
+    API --> MONGO[(MongoDB)]
+    API --> S3[AWS S3]
+    API --> FCM[Firebase Cloud Messaging]
+    WS --> MONGO
+```
 
 ## 도메인별 기능
 
@@ -155,28 +198,6 @@ src/main/java/com/wego/seolstudybe/
 ├── notification/    # 알림, FCM, 리마인더
 └── common/          # S3, 설정, 공통 오류 처리
 ```
-
-## 개인 기여 — 민태훈
-
-프로필에 기록된 역할과 Git 커밋으로 확인되는 구현 범위를 구분해 작성했습니다.
-
-- 프로젝트 역할: PM
-- 일정과 기능 우선순위 조율, MVP 범위 정의, 최종 발표 진행
-- 로그인 API 구현
-- 회원 개인 정보 조회·수정 API 구현
-- 멘토의 학생 관리용 메모 조회·수정 API 구현
-
-과제, 피드백, 채팅, 알림 등 다른 백엔드 기능은 팀원이 나누어 구현했습니다.
-
-## Backend Contributors
-
-- [rosieisor](https://github.com/rosieisor)
-- [HoodRyan](https://github.com/HoodRyan)
-- [ghi512](https://github.com/ghi512)
-- [pilltong22](https://github.com/pilltong22)
-- [taehuni](https://github.com/taehuni)
-
-기여자 목록은 저장소의 공개 커밋 기록을 기준으로 작성했습니다.
 
 ## License
 
