@@ -15,9 +15,20 @@
 [![Java](https://img.shields.io/badge/Java-17-000000?style=flat-square&logo=openjdk&logoColor=white)](#실행-방법)
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square&labelColor=172554)](LICENSE)
 
-[프론트엔드](https://github.com/Team-Wego/SeolStudy-FE#readme) · [팀과 기여](#팀과-기여) · [API 안내](#api-확인) · [실행 방법](#실행-방법)
+[프론트엔드](https://github.com/Team-Wego/SeolStudy-FE#readme) · [서비스 화면](#서비스-화면) · [팀과 기여](#팀과-기여) · [API 안내](#api-확인) · [실행 방법](#실행-방법)
 
 </div>
+
+## 서비스 화면
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/taehuni/taehuni/cea00671a48849a3e795a2b2222005e4bbcbe6b0/assets/seolstudy/mentor.png"><img src="https://raw.githubusercontent.com/taehuni/taehuni/cea00671a48849a3e795a2b2222005e4bbcbe6b0/assets/seolstudy/mentor.png" width="74%" alt="멘토 대시보드의 학생별 과제 진척도와 피드백 대기 목록"></a>
+  <a href="https://raw.githubusercontent.com/taehuni/taehuni/cea00671a48849a3e795a2b2222005e4bbcbe6b0/assets/seolstudy/mentee.png"><img src="https://raw.githubusercontent.com/taehuni/taehuni/cea00671a48849a3e795a2b2222005e4bbcbe6b0/assets/seolstudy/mentee.png" width="22%" alt="멘티 플래너의 필수 과제와 공부 시간표"></a>
+</p>
+
+멘티가 플래너에서 완료한 **수열의 합 연습문제**가 멘토 대시보드의 **피드백 작성 필요** 목록에 표시됩니다.
+
+<sub>왼쪽은 멘토 대시보드, 오른쪽은 멘티 플래너입니다. Vue 컴포넌트를 예시 데이터로 실행한 뒤 HTML과 CSS를 별도로 렌더링한 이미지입니다. 실제 브라우저와 일부 차이가 있을 수 있습니다.</sub>
 
 ## 학습지 한 장이 피드백으로 돌아오기까지
 
